@@ -37,7 +37,14 @@
     if (open) {
       target.classList.add('open');
       target.removeAttribute('inert');
-      target._t = setTimeout(function () { target.classList.add('settled'); }, reduce ? 0 : 560);
+      // stop clipping only once the panel has really reached full height
+      var settle = function () {
+        var inner = target.firstElementChild;
+        if (!target.classList.contains('open')) return;
+        if (!inner || target.offsetHeight >= inner.scrollHeight - 1) target.classList.add('settled');
+        else target._t = setTimeout(settle, 200);
+      };
+      target._t = setTimeout(settle, reduce ? 0 : 560);
       // charts inside now visible: let the observer pick them up (and force-draw if already in view)
       if (chartsOn) setTimeout(function () {
         $$('figure.fig', target).forEach(function (f) {
