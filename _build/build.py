@@ -674,7 +674,15 @@ def build():
     # ---- notes list (in order of first reference)
     notes_html = ''.join('<li id="note-%d">%s</li>' % (ctx.note_map[nid], endnotes.get(nid, '')) for nid in ctx.used_notes)
 
+    # version tags make browsers fetch an asset again whenever its contents change
+    import hashlib
+
+    def ver(rel):
+        with open(os.path.join(WEB, rel), 'rb') as fh:
+            return hashlib.sha1(fh.read()).hexdigest()[:10]
     page = TEMPLATE.format(
+        v_css=ver('assets/css/site.css'), v_data=ver('assets/js/figures-data.js'),
+        v_charts=ver('assets/js/charts.js'), v_site=ver('assets/js/site.js'),
         title=esc(title), dek=esc(dek), date=esc(date_line),
         authors=' <span class="dot" aria-hidden="true">·</span> '.join(esc(a) for a in authors),
         narrative=''.join(narrative),
