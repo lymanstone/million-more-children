@@ -159,6 +159,13 @@ html:not(.charts-on) .fig-card{padding:10px}
 .objection-a .fig{margin-left:-46px;margin-right:-46px}
 .objection-list .objection{opacity:0;transform:translateY(10px);transition:opacity .5s var(--ease),transform .5s var(--ease)}
 .objections.opened .objection{opacity:1;transform:none}
+/* objections inside a big fix's "Objections" section */
+.objection-list-nested{margin:2px 0 0}
+.objection-list-nested .objection{opacity:1;transform:none}
+.objection-list-nested .objection-q{font-size:17px;padding:15px 4px;gap:14px}
+.objection-list-nested .q-num{width:27px;height:27px;font-size:12.5px}
+.objection-list-nested .objection-a{max-width:none;margin:0;padding:0 4px 22px 45px}
+.objection-list-nested .objection-a .fig{margin-left:-40px;margin-right:0}
 
 /* ---------------------------------------------------------------- solutions */
 .solutions{max-width:var(--wide);margin:0 auto;padding:70px 22px 40px}
@@ -284,6 +291,9 @@ p.body.proposal{background:var(--purple-10);border-radius:12px;padding:14px 18px
   .objection-q{font-size:16.5px;gap:12px;padding:16px 2px}
   .objection-a{padding:0 0 22px 0}
   .objection-a .fig{margin-left:-6px;margin-right:-6px}
+  .objection-list-nested .objection-q{font-size:16px;padding:14px 0}
+  .objection-list-nested .objection-a{padding:0 0 20px 0}
+  .objection-list-nested .objection-a .fig{margin-left:-8px;margin-right:-8px}
   .fix-q,.fixes-big .fix-q{padding:16px 14px;gap:12px;font-size:16px}
   .fixes-big .fix-num{width:40px;height:40px;font-size:19px}
   .fix-a{padding:2px 14px 18px;font-size:16.5px}
