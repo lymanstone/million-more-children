@@ -391,6 +391,37 @@ def render_blocks(ctx, blocks, reveal=True, facts=False):
     return ''.join(out)
 
 
+def group_objections(blocks):
+    """Split blocks into objections (a paragraph opening with a bold quotation, plus anything that
+    follows it, such as a figure) and any blocks that come before the first one."""
+    objs, intro, cur = [], [], None
+    for b in blocks:
+        if b['type'] == 'p' and b['segs'] and b['segs'][0].get('b') and b['text'].startswith('“'):
+            cur = {'p': b, 'rest': []}
+            objs.append(cur)
+        elif cur is not None:
+            cur['rest'].append(b)
+        else:
+            intro.append(b)
+    return objs, intro
+
+
+def objection_items(ctx, objections, prefix):
+    """<li> items: the bold quotation is the button; the rest of the paragraph and its figure collapse."""
+    out = []
+    for k, o in enumerate(objections, 1):
+        lead, rest = split_lead(ctx, o['p']['segs'])
+        lead_txt = re.sub(r'</?strong>', '', lead)
+        oid = '%s-%d' % (prefix, k)
+        out.append(
+            '<li class="objection" id="%s"><button class="objection-q" aria-expanded="false" aria-controls="%s-a">'
+            '<span class="q-num">%d</span><span class="q-text">%s</span>%s</button>'
+            '<div class="collapse" id="%s-a"><div class="collapse-inner"><div class="objection-a">'
+            '<p class="body">%s</p>%s</div></div></div></li>'
+            % (oid, oid, k, lead_txt, CHEV, oid, rest, render_blocks(ctx, o['rest'], reveal=False)))
+    return out
+
+
 def split_lead(ctx, segs):
     """Split a paragraph into its bold lead (objection quote) and the rest."""
     lead, rest, in_lead = [], [], True
@@ -509,25 +540,8 @@ def build():
     narrative.append(render_blocks(ctx, pre_obj))
 
     # ---- objections
-    objections = []
-    cur = None
-    for b in obj_blocks:
-        if b['type'] == 'p' and b['segs'] and b['segs'][0].get('b') and b['text'].startswith('“'):
-            cur = {'p': b, 'rest': []}
-            objections.append(cur)
-        elif cur is not None:
-            cur['rest'].append(b)
-    obj_html = []
-    for k, o in enumerate(objections, 1):
-        lead, rest = split_lead(ctx, o['p']['segs'])
-        lead_txt = re.sub(r'</?strong>', '', lead)
-        oid = 'objection-%d' % k
-        obj_html.append(
-            '<li class="objection" id="%s"><button class="objection-q" aria-expanded="false" aria-controls="%s-a">'
-            '<span class="q-num">%d</span><span class="q-text">%s</span>%s</button>'
-            '<div class="collapse" id="%s-a"><div class="collapse-inner"><div class="objection-a">'
-            '<p class="body">%s</p>%s</div></div></div></li>'
-            % (oid, oid, k, lead_txt, CHEV, oid, rest, render_blocks(ctx, o['rest'], reveal=False)))
+    objections, _ = group_objections(obj_blocks)
+    obj_html = objection_items(ctx, objections, 'objection')
 
     # ---- big fixes
     big_names = [n for n in h1_names if n.startswith('Fix ')]
@@ -564,10 +578,18 @@ def build():
         sub_html = []
         for j, sb in enumerate(subs, 1):
             sid = '%s-%d' % (fid, j)
+            if sb['title'] == 'Objections':
+                # list only the bolded objections; each opens to its full response
+                objs, intro = group_objections(sb['blocks'])
+                inner = (render_blocks(ctx, intro, reveal=False) +
+                         '<ol class="objection-list objection-list-nested">%s</ol>'
+                         % ''.join(objection_items(ctx, objs, '%s-objection' % fid)))
+            else:
+                inner = render_blocks(ctx, sb['blocks'], reveal=False, facts=True)
             sub_html.append(
                 '<li class="sub"><button class="sub-q" aria-expanded="false" aria-controls="%s"><span>%s</span>%s</button>'
                 '<div class="collapse" id="%s"><div class="collapse-inner"><div class="sub-a">%s</div></div></div></li>'
-                % (sid, esc(sb['title']), CHEV, sid, render_blocks(ctx, sb['blocks'], reveal=False, facts=True)))
+                % (sid, esc(sb['title']), CHEV, sid, inner))
         big_html.append(
             '<li class="fix fix-big" id="%s"><button class="fix-q" aria-expanded="false" aria-controls="%s-a">'
             '<span class="fix-num">%d</span><span class="fix-text">%s</span>%s</button>'
