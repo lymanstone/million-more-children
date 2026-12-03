@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Pre-release: keep search engines from listing the page. Delete this line at launch. -->
+<meta name="robots" content="noindex, nofollow">
+<title>{title} | Institute for Family Studies</title>
+<meta name="description" content="{meta_desc}">
+<meta property="og:title" content="{title}: {dek}">
+<meta property="og:description" content="{meta_desc}">
+<meta property="og:type" content="article">
+<meta name="theme-color" content="#1C1678">
+<link rel="icon" href="assets/img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,300;0,400;0,700;0,900;1,400;1,700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css">
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+<a class="skip" href="#problem">Skip to content</a>
+<div class="progress" aria-hidden="true"><span></span></div>
+
+<header class="topbar" aria-label="Site">
+  <a class="topbar-brand" href="https://ifstudies.org" target="_blank" rel="noopener"><img src="assets/img/family-studies-logo.png" alt="Institute for Family Studies" width="64" height="29"></a>
+  <a class="topbar-title" href="#top">{title}</a>
+</header>
+
+<main id="top">
+  <section class="hero" aria-labelledby="report-title">
+    <div class="hero-inner">
+      <img class="hero-wordmark" src="assets/img/ifs-wordmark.png" alt="Institute for Family Studies" width="160" height="96">
+      <p class="hero-date">{date}</p>
+      <h1 id="report-title">{title}</h1>
+      <p class="hero-dek">{dek}</p>
+      <p class="hero-byline">{authors}</p>
+    </div>
+    <a class="scroll-cue" href="#problem" aria-label="Start reading"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a>
+  </section>
+
+  <article class="narrative" id="problem">
+    {narrative}
+  </article>
+
+  <section class="objections" id="objections" aria-label="Objections">
+    <div class="objections-cta reveal">
+      <button class="objections-toggle" aria-expanded="false" aria-controls="objection-list-wrap">
+        <span>Click here for responses to common objections to what we just said.</span>
+        <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+    </div>
+    <div class="collapse" id="objection-list-wrap"><div class="collapse-inner">
+      <ol class="objection-list">{objections}</ol>
+    </div></div>
+  </section>
+
+  <section class="solutions" id="solutions" aria-labelledby="solutions-head">
+    <h2 class="solutions-head reveal" id="solutions-head">Here’s how to get fertility back to the level American families intend:</h2>
+
+    <div class="fix-block">
+      <h3 class="list-head reveal">{big_head}</h3>
+      <ol class="fixes fixes-big">{big}</ol>
+    </div>
+
+    <div class="fix-block">
+      <h3 class="list-head reveal">{small_head}</h3>
+      {small_intro}
+      <div class="fix-groups">{small}</div>
+    </div>
+
+    <div class="table-toggle-wrap reveal">
+      <button class="table-toggle" aria-expanded="false" aria-controls="table-1-wrap"><span>Table 1. Summary of proposals, illustrative annual costs, and expected effects</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+      <div class="collapse" id="table-1-wrap"><div class="collapse-inner">{table1}</div></div>
+    </div>
+  </section>
+
+  <article class="conclusion" id="conclusion">
+    <h2 class="section-kicker reveal">{concl_name}</h2>
+    {conclusion}
+  </article>
+
+  <section class="back-matter" aria-label="Methods and notes">
+    <div class="drawer">
+      <button class="drawer-q" aria-expanded="false" aria-controls="appendix"><span>{appx_name}</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+      <div class="collapse" id="appendix"><div class="collapse-inner"><div class="drawer-a">{appendix}</div></div></div>
+    </div>
+    <div class="drawer">
+      <button class="drawer-q" aria-expanded="false" aria-controls="notes"><span>Notes</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+      <div class="collapse" id="notes"><div class="collapse-inner"><div class="drawer-a"><ol class="notes">{notes}</ol></div></div></div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <img src="assets/img/ifs-wordmark.png" alt="Institute for Family Studies" class="footer-wordmark" width="120" height="72">
+    <div class="footer-about">
+      <p class="footer-authors">{authors}</p>
+      <p>{bio}</p>
+    </div>
+    <ul class="footer-contact">{contact}</ul>
+  </div>
+  <p class="footer-copy">{copyright}</p>
+</footer>
+
+<div class="fn-pop" id="fn-pop" role="tooltip" hidden></div>
+
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js" defer></script>
+<script src="assets/js/figures-data.js" defer></script>
+<script src="assets/js/charts.js" defer></script>
+<script src="assets/js/site.js" defer></script>
+</body>
+</html>
