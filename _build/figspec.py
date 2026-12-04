@@ -330,6 +330,9 @@ def build_panel(fig_num, panel, img_wh, names_lookup):
                         lab['items'] = {str(k): v for k, v in items.items()}
             elif not dl and gdl.get('showVal'):
                 lab = {'show': True, 'pos': gdl.get('pos'), 'fmt': gdl.get('fmt')}
+            # shading bands carry no value labels (Excel hides them: the bars run past the axis max)
+            if lab and band and not any(v.get('text') for v in (lab.get('items') or {}).values()):
+                lab = None
             if lab:
                 ser['labels'] = lab
             # error bars
@@ -467,6 +470,7 @@ def panel_text(panel):
         return clean_lines(s['text']) if s else None
     return {
         'title': txt(t['title']) if t['title'] else clean_lines(panel.get('chartTitle')),
+        'heading': txt(t.get('heading')),
         'subtitle': clean_lines('\n'.join(s['text'] for s in t['subtitle'])) if t['subtitle'] else None,
         'source': clean_lines(t['source']['text']) if t['source'] else None,
     }
@@ -505,7 +509,7 @@ def build_figures(raw_figs, img_sizes, names_lookup=None, overrides=None, accent
             ps = build_panel(f['num'], p, (iw, ih / len(panels)), names_lookup)
             if len(panels) > 1:
                 heading = texts[i]['title'] if i > 0 and texts[i]['title'] and texts[i]['title'].strip() != fig['title'] else None
-                ps['heading'] = heading
+                ps['heading'] = texts[i]['heading'] or heading
                 ps['sub'] = texts[i]['subtitle']
             notes += ps.pop('notes')
             fig['panels'].append(ps)

@@ -631,13 +631,15 @@ def classify_shapes(shapes):
         rs = [r for p in s['paras'] for r in p['runs'] if r['t'].strip()]
         return bool(rs) and all(r.get('b') for r in rs)
 
-    out = {'title': None, 'subtitle': [], 'source': None, 'annotations': []}
+    out = {'title': None, 'heading': None, 'subtitle': [], 'source': None, 'annotations': []}
     for s in texts:
         sz = size(s)
         t = s['text']
         y = s['box']['y'] if s.get('box') else 0
         if sz >= 13 and bold(s) and y < 0.2 and out['title'] is None:
             out['title'] = s
+        elif bold(s) and y < 0.2 and out['heading'] is None and re.match(r'^[A-Z]\.\s', t.strip()):
+            out['heading'] = s          # panel label such as "A. ..." under the figure title
         elif re.match(r'^(Source|Sources|Note|Notes|Shaded)\b', t) and y > 0.6:
             out['source'] = s if out['source'] is None else out['source']
             if out['source'] is not s:
