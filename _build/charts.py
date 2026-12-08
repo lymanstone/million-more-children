@@ -663,10 +663,10 @@ def extract(xlsx_path):
     figs = []
     for sh in wb.iter('{%s}sheet' % NS['s']):
         name = sh.get('name')
-        m = re.match(r'Fig (\d+)- (.*)', name)
+        m = re.match(r'Fig (\d+)([a-z]?)- (.*)', name)   # "Fig 47b- ..." splits a figure in two
         if not m:
             continue
-        num = int(m.group(1))
+        num = (int(m.group(1)), m.group(2))
         sp = wbr[sh.get('{%s}id' % NS['r'])][1]
         charts = []
         anchors = []
@@ -686,18 +686,22 @@ def extract(xlsx_path):
                 to = anc.find('xdr:to', NS)
                 pos2 = (int(to.find('xdr:row', NS).text), int(to.find('xdr:col', NS).text)) if to is not None else None
                 ext = anc.find('xdr:ext', NS)
-                charts.append((pos, pos2, dr[rid][1]))
+                size = (int(ext.get('cx')), int(ext.get('cy'))) if ext is not None else None
+                charts.append((pos, pos2, dr[rid][1], size))
         charts.sort(key=lambda x: (x[0][1], x[0][0]))
         if not charts:
             continue
         panels = []
-        for pos, pos2, cp in charts:
+        for pos, pos2, cp, size in charts:
             ch = parse_chart(book, cp)
-            ch['anchor'] = {'from': pos, 'to': pos2}
+            ch['anchor'] = {'from': pos, 'to': pos2, 'size': size}
             ch['text'] = classify_shapes(ch['shapes'])
             panels.append(ch)
         figs.append({'num': num, 'sheet': name, 'panels': panels})
+    # tabs in workbook order (47, 47b, 47c, 48 ...) map one-to-one onto the report's figures in order
     figs.sort(key=lambda f: f['num'])
+    for k, f in enumerate(figs, 1):
+        f['num'] = k
     return figs
 
 

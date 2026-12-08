@@ -5,6 +5,7 @@ panels; each panel has an x axis, one or two y axes, and a flat list of series w
 their resolved styles. Helper series (double-line cores, dashed end segments, end
 markers, trendlines, shading bands) are produced here so the browser code stays simple.
 """
+import math
 import re
 
 BG = '#FFF8F3'
@@ -76,7 +77,7 @@ def excel_date(serial):
     return datetime.date(1899, 12, 30) + datetime.timedelta(days=int(serial))
 
 
-def build_panel(fig_num, panel, img_wh, names_lookup):
+def build_panel(fig_num, panel, img_wh, names_lookup, multi=False):
     groups = panel['groups']
     axes = {a['id']: a for a in panel['axes']}
     horizontal = any(g['type'] == 'bar' and g.get('barDir') == 'bar' for g in groups)
@@ -420,6 +421,16 @@ def build_panel(fig_num, panel, img_wh, names_lookup):
         plot = {'x': plot['x'] + 0.06, 'y': plot['y'] + 0.02, 'w': plot['w'] - 0.08, 'h': plot['h'] - 0.08}
     spec['plot'] = {k: round(v, 4) for k, v in plot.items()}
     texts = panel['text']
+    # in a multi-panel figure, an all-bold label wholly above the plot and starting in its left margin
+    # (e.g. "Children 0-12") is the panel's heading, not an annotation
+    if multi and not texts.get('heading'):
+        for a in texts['annotations']:
+            b = a.get('box')
+            rs = [r for p in a['paras'] for r in p['runs'] if r['t'].strip()]
+            if b and rs and all(r.get('b') for r in rs) and b.get('y2', b['y']) <= plot['y'] + 0.01 and b['x'] <= plot['x']:
+                texts['heading'] = a
+                texts['annotations'] = [x for x in texts['annotations'] if x is not a]
+                break
     notes = []
     for a in texts['annotations']:
         b = a['box'] or {'x': 0, 'y': 0, 'x2': 1, 'y2': 1}
@@ -483,6 +494,27 @@ def clean_lines(s):
     return '\n'.join(x for x in lines if x)
 
 
+def pick_stack(f, panels, iw, ih):
+    """A tab may hold charts in more than one column (e.g. an old draft beside the figure). Charts in one
+    column form a stack; keep the stack whose stacked shape best matches the report's image."""
+    cols = {}
+    for p in panels:
+        cols.setdefault(p['anchor']['from'][1], []).append(p)
+    if len(cols) < 2 or any(not p['anchor'].get('size') for p in panels):
+        return panels
+
+    def misfit(stack):
+        w = max(p['anchor']['size'][0] for p in stack)
+        h = sum(p['anchor']['size'][1] for p in stack)
+        return abs(math.log((h / w) / (ih / iw)))
+    best = min(cols.values(), key=misfit)
+    dropped = [p for p in panels if p not in best]
+    print('  note: %s has charts in %d columns; using the %d-chart stack that matches the report image, '
+          'leaving out %s' % (f['sheet'], len(cols), len(best),
+                              ', '.join(repr(panel_text(p)['title']) for p in dropped)))
+    return best
+
+
 def build_figures(raw_figs, img_sizes, names_lookup=None, overrides=None, accents=None):
     global ACCENTS
     ACCENTS = accents or []
@@ -497,6 +529,8 @@ def build_figures(raw_figs, img_sizes, names_lookup=None, overrides=None, accent
             if key not in [u[0] for u in uniq]:
                 uniq.append((key, p))
         panels = [p for _, p in uniq]
+        iw, ih = img_sizes[f['num']]
+        panels = pick_stack(f, panels, iw, ih)
         fig = {'n': f['num'], 'panels': []}
         texts = [panel_text(p) for p in panels]
         fig['title'] = next((t['title'] for t in texts if t['title'] and t['title'].strip()), '')
@@ -504,12 +538,11 @@ def build_figures(raw_figs, img_sizes, names_lookup=None, overrides=None, accent
         srcs = [t['source'] for t in texts if t['source']]
         fig['source'] = srcs[0] if srcs else None
         notes = []
-        iw, ih = img_sizes[f['num']]
         for i, p in enumerate(panels):
-            ps = build_panel(f['num'], p, (iw, ih / len(panels)), names_lookup)
+            ps = build_panel(f['num'], p, (iw, ih / len(panels)), names_lookup, multi=len(panels) > 1)
             if len(panels) > 1:
                 heading = texts[i]['title'] if i > 0 and texts[i]['title'] and texts[i]['title'].strip() != fig['title'] else None
-                ps['heading'] = texts[i]['heading'] or heading
+                ps['heading'] = panel_text(p)['heading'] or heading   # re-read: build_panel may find a heading
                 ps['sub'] = texts[i]['subtitle']
             notes += ps.pop('notes')
             fig['panels'].append(ps)

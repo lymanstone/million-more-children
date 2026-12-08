@@ -469,7 +469,8 @@ def build():
             break
         if started and b['type'] == 'img':
             body_imgs.append(b['target'])
-    assert len(body_imgs) == 50, len(body_imgs)
+    n_tabs = len(re.findall(r'<sheet name="Fig \d+[a-z]?- ', zipfile.ZipFile(XLSX).read('xl/workbook.xml').decode('utf-8')))
+    assert len(body_imgs) == n_tabs, (len(body_imgs), n_tabs)   # report figures and workbook "Fig N-" tabs must line up
 
     # ---- images: fallbacks + sizes
     imgdir = os.path.join(WEB, 'assets', 'img')
