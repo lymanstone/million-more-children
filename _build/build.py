@@ -382,6 +382,8 @@ def render_blocks(ctx, blocks, reveal=True, facts=False):
         hh = ctx.h(b['segs'])
         if hh.startswith('<strong>Proposal.'):
             cls = 'body proposal'
+        elif hh.startswith('<strong>Why This Will Work'):
+            cls = 'body proposal why'      # same blue box as the proposals
         elif re.match(r'^<strong>[^<]{2,90}</strong>', hh) and not hh.startswith('<strong>“'):
             cls = 'body lead'
         if b['segs'] and all(s.get('i') for s in b['segs'] if s.get('t', '').strip()) and text.startswith('Source'):
