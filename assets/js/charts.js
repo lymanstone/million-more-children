@@ -458,6 +458,15 @@
       if (X.rotate && !horizontal) grid.left = Math.max(grid.left, 34);
       if (Y2 && Y2.title) grid.right = 26;
     }
+    // with an Excel-proportioned margin, wrap category labels to fit it rather than letting them run off the left edge
+    if (exact && horizontal && isCat && catAxis.axisLabel.width) {
+      var labMargin = catAxis.axisLabel.margin || 8;
+      if (smallMarginLabels(panel, W)) {   // narrow screens: widen the margin so no label needs more than two lines
+        var need = Math.max.apply(null, cats.map(function (c) { return twoLineWidth(String(c), axisFont); }));
+        grid.left = Math.max(grid.left, Math.min(W * 0.66, need + labMargin + 10));
+      }
+      catAxis.axisLabel.width = Math.max(60, Math.min(catAxis.axisLabel.width, grid.left - labMargin - 6));
+    }
 
     var opt = {
       animation: true,
@@ -648,6 +657,11 @@
       d.innerHTML = html;
       var left = r.x + a.x * r.width, top = r.y + a.y * r.height;
       var w = Math.max(40, (a.x2 - a.x) * r.width);
+      if (smallMarginLabels(panel, W) && a.x < 0) {   // a label starting in the left margin may use the full width
+        var pl = panel.plot || { x: 0, w: 1 };
+        left = Math.max(0, (pl.x + a.x * pl.w) * W);    // where Excel put it, whatever the margin is now
+        w = Math.max(w, plotEl.clientWidth - left - 6);
+      }
       var lines = a.runs.map(function (run) { return run.t; }).join('').split('\n');
       var longest = Math.max.apply(null, lines.map(function (l) { return l.length; }));
       var nowrap = longest <= 42;
@@ -671,8 +685,32 @@
 
   /* ------------------------------------------------------------ public */
   var instances = [];
+  // on narrow screens, margin labels in horizontal bar charts stop shrinking at 10.5px; grow the chart to match
+  function smallMarginLabels(panel, W) {
+    return W < 520 && panel.horizontal && (panel.annotations || []).length > 0;
+  }
+  // width a label needs when broken at its best word boundary into at most two lines
+  var measureCtx = null;
+  function textWidth(s, size) {
+    measureCtx = measureCtx || document.createElement('canvas').getContext('2d');
+    measureCtx.font = size + 'px ' + FONT;
+    return measureCtx.measureText(s).width;
+  }
+  function twoLineWidth(s, size) {
+    var words = s.split(/\s+/).filter(Boolean);
+    var best = textWidth(s, size);
+    for (var i = 1; i < words.length; i++) {
+      best = Math.min(best, Math.max(textWidth(words.slice(0, i).join(' '), size), textWidth(words.slice(i).join(' '), size)));
+    }
+    return Math.ceil(best) + 2;
+  }
   function heightFor(panel, W) {
     var h = W * (panel.ratio || 0.6);
+    if (smallMarginLabels(panel, W)) {
+      var k = Math.min(1, W / (panel.imgW || W));
+      var pt = Math.min.apply(null, panel.annotations.map(function (a) { return a.pt || 9; }));
+      h *= Math.max(1, Math.min(2, 10.5 / (pt * 1.5 * k)));
+    }
     var min = W < 520 ? 250 : 280;
     return Math.round(Math.max(min, Math.min(h, 620)));
   }
