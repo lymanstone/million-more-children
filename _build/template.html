@@ -111,9 +111,30 @@
 
 <div class="fn-pop" id="fn-pop" role="tooltip" hidden></div>
 
+<dialog class="law-modal" id="law-modal" aria-labelledby="law-title">
+  <div class="law-panel">
+    <header class="law-head">
+      <div class="law-head-text">
+        <p class="law-kicker" id="law-kicker"></p>
+        <h2 class="law-title" id="law-title"></h2>
+      </div>
+      <button type="button" class="law-close" data-law-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </header>
+    <div class="law-tabs" id="law-tabs" role="tablist" hidden></div>
+    <div class="law-bar">
+      <span class="law-pages-count" id="law-count"></span>
+      <a class="law-dl" id="law-dl-docx" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download Word</a>
+      <a class="law-dl" id="law-dl-pdf" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download PDF</a>
+    </div>
+    <div class="law-pages" id="law-pages" tabindex="0" aria-live="polite"></div>
+  </div>
+</dialog>
+<script type="application/json" id="law-data">{law_json}</script>
+
 <script src="https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js" defer></script>
 <script src="assets/js/figures-data.js?v={v_data}" defer></script>
 <script src="assets/js/charts.js?v={v_charts}" defer></script>
 <script src="assets/js/site.js?v={v_site}" defer></script>
+<script src="assets/js/legal.js?v={v_legal}" defer></script>
 </body>
 </html>

@@ -1,0 +1,536 @@
+{
+ "fixes": {
+  "big-1": {
+   "folder": "Big Fix 1 - American Birthday Accounts",
+   "fix": "American Birthday Accounts",
+   "docs": [
+    {
+     "file": "big-1_bill-american-birthday-accounts-act-of-2027",
+     "name": "Bill - American Birthday Accounts Act of 2027",
+     "kind": "Bill",
+     "title": "American Birthday Accounts Act of 2027",
+     "pages": 55,
+     "sha": "b400964de6886196a93910883891e03d18c276e6"
+    }
+   ]
+  },
+  "big-2": {
+   "folder": "Big Fix 2 - Marriage Neutrality Act",
+   "fix": "Marriage Neutrality Act",
+   "docs": [
+    {
+     "file": "big-2_bill-marriage-neutrality-act-of-2027",
+     "name": "Bill - Marriage Neutrality Act of 2027",
+     "kind": "Bill",
+     "title": "Marriage Neutrality Act of 2027",
+     "pages": 67,
+     "sha": "cb96891613198342b185fdda512b6f4906ccd6f7"
+    },
+    {
+     "file": "big-2_bill-head-of-household-phaseout-and-child-credit-consolidation-act-of-2027",
+     "name": "Bill - Head of Household Phaseout and Child Credit Consolidation Act of 2027",
+     "kind": "Bill",
+     "title": "Head of Household Phaseout and Child Credit Consolidation Act of 2027",
+     "pages": 9,
+     "sha": "6dbcde861514dbf8f671f1129efebe93aab607a8"
+    }
+   ]
+  },
+  "big-3": {
+   "folder": "Big Fix 3 - Parental Dividend",
+   "fix": "Parental Dividend",
+   "docs": [
+    {
+     "file": "big-3_bill-parental-dividend-act-of-2027",
+     "name": "Bill - Parental Dividend Act of 2027",
+     "kind": "Bill",
+     "title": "Parental Dividend Act of 2027",
+     "pages": 31,
+     "sha": "722af38313e8fb1205ec74f4b825ad94f960ab17"
+    }
+   ]
+  },
+  "big-4": {
+   "folder": "Big Fix 4 - Bedrooms Now Act",
+   "fix": "Bedrooms Now Act",
+   "docs": [
+    {
+     "file": "big-4_bill-bedrooms-now-act-of-2027",
+     "name": "Bill - Bedrooms Now Act of 2027",
+     "kind": "Bill",
+     "title": "Bedrooms Now Act of 2027",
+     "pages": 65,
+     "sha": "946cf2c68f2698c9e1be9ed85c89efaceadf45fe"
+    },
+    {
+     "file": "big-4_executive-order-making-room-for-growing-families",
+     "name": "Executive Order - Making Room for Growing Families",
+     "kind": "Executive Order",
+     "title": "Making Room for Growing Families",
+     "pages": 5,
+     "sha": "93f1456e07117ef3a7e11451a5962f88b72f97d1"
+    }
+   ]
+  },
+  "big-5": {
+   "folder": "Big Fix 5 - Family Impact Scoring",
+   "fix": "Family Impact Scoring",
+   "docs": [
+    {
+     "file": "big-5_bill-family-impact-scoring-act-of-2027",
+     "name": "Bill - Family Impact Scoring Act of 2027",
+     "kind": "Bill",
+     "title": "Family Impact Scoring Act of 2027",
+     "pages": 20,
+     "sha": "7e7e3fb91f503ed74ed52b18e146657cee4a993e"
+    }
+   ]
+  },
+  "small-1": {
+   "folder": "Small Fix 01 - Child-Focused Paid Parental Leave",
+   "fix": "Child-Focused Paid Parental Leave",
+   "docs": [
+    {
+     "file": "small-1_bill-child-focused-paid-parental-leave-act",
+     "name": "Bill - Child-Focused Paid Parental Leave Act",
+     "kind": "Bill",
+     "title": "Child-Focused Paid Parental Leave Act",
+     "pages": 17,
+     "sha": "1146e8bb8a3c9a3b10b1014139c458a35b722367"
+    }
+   ]
+  },
+  "small-2": {
+   "folder": "Small Fix 02 - Modernize Unemployment Insurance",
+   "fix": "Modernize Unemployment Insurance",
+   "docs": [
+    {
+     "file": "small-2_bill-unemployment-insurance-modernization-for-families-act",
+     "name": "Bill - Unemployment Insurance Modernization for Families Act",
+     "kind": "Bill",
+     "title": "Unemployment Insurance Modernization for Families Act",
+     "pages": 46,
+     "sha": "804ffb7eeae9b4424d8c7820261fd262233fb0bb"
+    }
+   ]
+  },
+  "small-3": {
+   "folder": "Small Fix 03 - Child Tax Credit From the First Dollar",
+   "fix": "Child Tax Credit From the First Dollar",
+   "docs": [
+    {
+     "file": "small-3_bill-first-dollar-child-tax-credit-act-of-2027",
+     "name": "Bill - First Dollar Child Tax Credit Act of 2027",
+     "kind": "Bill",
+     "title": "First Dollar Child Tax Credit Act of 2027",
+     "pages": 4,
+     "sha": "29bcf5b650daaacfb836bef2c20697d85f2a95a1"
+    }
+   ]
+  },
+  "small-4": {
+   "folder": "Small Fix 04 - Diverse Childcare Options",
+   "fix": "Diverse Childcare Options",
+   "docs": [
+    {
+     "file": "small-4_bill-child-care-choice-and-fairness-act-of-2027",
+     "name": "Bill - Child Care Choice and Fairness Act of 2027",
+     "kind": "Bill",
+     "title": "Child Care Choice and Fairness Act of 2027",
+     "pages": 16,
+     "sha": "3072e0b1c2db830349a428df71b58ff4ee7f8372"
+    },
+    {
+     "file": "small-4_executive-order-supporting-parents-who-care-for-their-children-at-home",
+     "name": "Executive Order - Supporting Parents Who Care for Their Children at Home",
+     "kind": "Executive Order",
+     "title": "Supporting Parents Who Care for Their Children at Home",
+     "pages": 4,
+     "sha": "34e94874ddcfdfeecb85a49496dccc374889d19d"
+    }
+   ]
+  },
+  "small-5": {
+   "folder": "Small Fix 05 - Cheaper Child Care Supply",
+   "fix": "Cheaper Child Care Supply",
+   "docs": [
+    {
+     "file": "small-5_bill-child-care-supply-and-affordability-act-of-2027",
+     "name": "Bill - Child Care Supply and Affordability Act of 2027",
+     "kind": "Bill",
+     "title": "Child Care Supply and Affordability Act of 2027",
+     "pages": 8,
+     "sha": "49a05a22ceccbe843c2c19dae0923b9398787731"
+    }
+   ]
+  },
+  "small-6": {
+   "folder": "Small Fix 06 - Student Loan Treatment of Children",
+   "fix": "Student Loan Treatment of Children",
+   "docs": [
+    {
+     "file": "small-6_bill-student-loan-relief-for-growing-families-act-of-2027",
+     "name": "Bill - Student Loan Relief for Growing Families Act of 2027",
+     "kind": "Bill",
+     "title": "Student Loan Relief for Growing Families Act of 2027",
+     "pages": 11,
+     "sha": "97f5e12e8e86586f96d7611fa569f808f283b88e"
+    }
+   ]
+  },
+  "small-7": {
+   "folder": "Small Fix 07 - Family Energy Plan",
+   "fix": "Family Energy Plan",
+   "docs": [
+    {
+     "file": "small-7_bill-family-energy-plan-act-of-2027",
+     "name": "Bill - Family Energy Plan Act of 2027",
+     "kind": "Bill",
+     "title": "Family Energy Plan Act of 2027",
+     "pages": 16,
+     "sha": "5175539ee85ffc4c89ed55bed0019071505a8d10"
+    }
+   ]
+  },
+  "small-8": {
+   "folder": "Small Fix 08 - Family-Friendly Federal Workforce",
+   "fix": "Family-Friendly Federal Workforce",
+   "docs": [
+    {
+     "file": "small-8_bill-family-friendly-federal-service-act-of-2027",
+     "name": "Bill - Family-Friendly Federal Service Act of 2027",
+     "kind": "Bill",
+     "title": "Family-Friendly Federal Service Act of 2027",
+     "pages": 10,
+     "sha": "036010aa9c59cc102fce7a86507f36369b42b0b4"
+    },
+    {
+     "file": "small-8_bill-working-families-flexibility-act-of-2027",
+     "name": "Bill - Working Families Flexibility Act of 2027",
+     "kind": "Bill",
+     "title": "Working Families Flexibility Act of 2027",
+     "pages": 10,
+     "sha": "74fa2526d1ef6c2f742b5ac43758ce4841de26ee"
+    },
+    {
+     "file": "small-8_executive-order-promoting-family-friendly-federal-service",
+     "name": "Executive Order - Promoting Family-Friendly Federal Service",
+     "kind": "Executive Order",
+     "title": "Promoting Family-Friendly Federal Service",
+     "pages": 4,
+     "sha": "f7643fcd0d0da48e3da4091581f83fe7c6b28797"
+    }
+   ]
+  },
+  "small-9": {
+   "folder": "Small Fix 09 - Protect Mothers From Discrimination",
+   "fix": "Protect Mothers From Discrimination",
+   "docs": [
+    {
+     "file": "small-9_bill-pregnant-workers-fairness-and-pump-act-reenactment-act",
+     "name": "Bill - Pregnant Workers Fairness and PUMP Act Reenactment Act",
+     "kind": "Bill",
+     "title": "Pregnant Workers Fairness and PUMP Act Reenactment Act",
+     "pages": 33,
+     "sha": "125843807eaa6d92ca72fcfbeae120487729fdbb"
+    },
+    {
+     "file": "small-9_bill-protecting-mothers-at-work-act",
+     "name": "Bill - Protecting Mothers at Work Act",
+     "kind": "Bill",
+     "title": "Protecting Mothers at Work Act",
+     "pages": 16,
+     "sha": "1a69d9a7478345c184f5450c64032952fae54775"
+    }
+   ]
+  },
+  "small-10": {
+   "folder": "Small Fix 10 - Infertility and Miscarriage Research",
+   "fix": "Infertility and Miscarriage Research",
+   "docs": [
+    {
+     "file": "small-10_bill-infertility-and-miscarriage-research-act-of-2027",
+     "name": "Bill - Infertility and Miscarriage Research Act of 2027",
+     "kind": "Bill",
+     "title": "Infertility and Miscarriage Research Act of 2027",
+     "pages": 10,
+     "sha": "9db64c0f28236abc22ebaf488e819a1fdf108f03"
+    }
+   ]
+  },
+  "small-11": {
+   "folder": "Small Fix 11 - Make Pregnancy Cheaper",
+   "fix": "Make Pregnancy Cheaper",
+   "docs": [
+    {
+     "file": "small-11_bill-affordable-pregnancy-and-childbirth-act-of-2027",
+     "name": "Bill - Affordable Pregnancy and Childbirth Act of 2027",
+     "kind": "Bill",
+     "title": "Affordable Pregnancy and Childbirth Act of 2027",
+     "pages": 23,
+     "sha": "a1255937fa28cd0013335b87c0f976c4be7e58fc"
+    },
+    {
+     "file": "small-11_executive-order-recognizing-pregnancy-as-a-qualifying-life-event",
+     "name": "Executive Order - Recognizing Pregnancy as a Qualifying Life Event",
+     "kind": "Executive Order",
+     "title": "Recognizing Pregnancy as a Qualifying Life Event",
+     "pages": 3,
+     "sha": "59399758823fca3f24307797854ab096720b3778"
+    }
+   ]
+  },
+  "small-12": {
+   "folder": "Small Fix 12 - Curtail New Threats to Child Safety",
+   "fix": "Curtail New Threats to Child Safety",
+   "docs": [
+    {
+     "file": "small-12_bill-safe-backyards-and-neighborhoods-act-of-2027",
+     "name": "Bill - Safe Backyards and Neighborhoods Act of 2027",
+     "kind": "Bill",
+     "title": "Safe Backyards and Neighborhoods Act of 2027",
+     "pages": 18,
+     "sha": "9e58f80cc640314952644a4013734a116432b9fd"
+    },
+    {
+     "file": "small-12_executive-order-protecting-children-from-dangerous-dogs-in-federally-assisted-housing",
+     "name": "Executive Order - Protecting Children From Dangerous Dogs in Federally Assisted Housing",
+     "kind": "Executive Order",
+     "title": "Protecting Children From Dangerous Dogs in Federally Assisted Housing",
+     "pages": 4,
+     "sha": "49bce09932ca111b4a8c15cf164838edb51c3184"
+    }
+   ]
+  },
+  "small-13": {
+   "folder": "Small Fix 13 - Phone-Free School Day",
+   "fix": "Phone-Free School Day",
+   "docs": [
+    {
+     "file": "small-13_bill-bell-to-bell-phone-free-schools-act-of-2027",
+     "name": "Bill - Bell-to-Bell Phone-Free Schools Act of 2027",
+     "kind": "Bill",
+     "title": "Bell-to-Bell Phone-Free Schools Act of 2027",
+     "pages": 8,
+     "sha": "6b49f0e3e32e02fa3b025ca976fa5a5c0d3f1785"
+    }
+   ]
+  },
+  "small-14": {
+   "folder": "Small Fix 14 - Social Media Minimum Age 16",
+   "fix": "Social Media Minimum Age 16",
+   "docs": [
+    {
+     "file": "small-14_bill-social-media-minimum-age-act-of-2027",
+     "name": "Bill - Social Media Minimum Age Act of 2027",
+     "kind": "Bill",
+     "title": "Social Media Minimum Age Act of 2027",
+     "pages": 26,
+     "sha": "d69606d848480397f735be33aae5c2fc1f703ba6"
+    }
+   ]
+  },
+  "small-15": {
+   "folder": "Small Fix 15 - Age Limits for Pornography and AI Companions",
+   "fix": "Age Limits for Pornography and AI Companions",
+   "docs": [
+    {
+     "file": "small-15_bill-age-verification-for-pornography-and-ai-companions-act-of-2027",
+     "name": "Bill - Age Verification for Pornography and AI Companions Act of 2027",
+     "kind": "Bill",
+     "title": "Age Verification for Pornography and AI Companions Act of 2027",
+     "pages": 18,
+     "sha": "8b03c373dd6475042338f7529c2a335ceb6b2def"
+    }
+   ]
+  },
+  "small-16": {
+   "folder": "Small Fix 16 - Places for Young People to Meet",
+   "fix": "Places for Young People to Meet",
+   "docs": [
+    {
+     "file": "small-16_bill-places-to-meet-act-of-2027",
+     "name": "Bill - Places to Meet Act of 2027",
+     "kind": "Bill",
+     "title": "Places to Meet Act of 2027",
+     "pages": 13,
+     "sha": "872d101324505633e48896d3daa31647acd959ad"
+    }
+   ]
+  },
+  "small-17": {
+   "folder": "Small Fix 17 - Two New Federal Holidays",
+   "fix": "Two New Federal Holidays",
+   "docs": [
+    {
+     "file": "small-17_bill-founding-holidays-act-of-2027",
+     "name": "Bill - Founding Holidays Act of 2027",
+     "kind": "Bill",
+     "title": "Founding Holidays Act of 2027",
+     "pages": 3,
+     "sha": "fd1b0cdb1ad4c99f514e2e8bb5bc8d73327618d2"
+    }
+   ]
+  },
+  "small-18": {
+   "folder": "Small Fix 18 - Protect Family Vehicles",
+   "fix": "Protect Family Vehicles",
+   "docs": [
+    {
+     "file": "small-18_executive-order-preserving-family-sized-vehicles",
+     "name": "Executive Order - Preserving Family-Sized Vehicles",
+     "kind": "Executive Order",
+     "title": "Preserving Family-Sized Vehicles",
+     "pages": 4,
+     "sha": "ab2afa1c35a921865e0d1efd876860db95366018"
+    },
+    {
+     "file": "small-18_bill-passenger-mile-fuel-economy-act",
+     "name": "Bill - Passenger-Mile Fuel Economy Act",
+     "kind": "Bill",
+     "title": "Passenger-Mile Fuel Economy Act",
+     "pages": 6,
+     "sha": "2e2058fc0d0e09bd22fdafc1670feebe85b41951"
+    }
+   ]
+  },
+  "small-19": {
+   "folder": "Small Fix 19 - Car Seat Relief",
+   "fix": "Car Seat Relief",
+   "docs": [
+    {
+     "file": "small-19_executive-order-relieving-families-of-excessive-car-seat-requirements",
+     "name": "Executive Order - Relieving Families of Excessive Car Seat Requirements",
+     "kind": "Executive Order",
+     "title": "Relieving Families of Excessive Car Seat Requirements",
+     "pages": 3,
+     "sha": "24d1f7670daab7e9f61640fb1d379a2c5464b74e"
+    },
+    {
+     "file": "small-19_bill-car-seat-relief-act",
+     "name": "Bill - Car Seat Relief Act",
+     "kind": "Bill",
+     "title": "Car Seat Relief Act",
+     "pages": 5,
+     "sha": "3670068372cb2d0c6aba7f1f88dc20748a886d41"
+    }
+   ]
+  },
+  "small-20": {
+   "folder": "Small Fix 20 - Kid-Walkable Communities",
+   "fix": "Kid-Walkable Communities",
+   "docs": [
+    {
+     "file": "small-20_bill-kid-walkable-communities-act",
+     "name": "Bill - Kid-Walkable Communities Act",
+     "kind": "Bill",
+     "title": "Kid-Walkable Communities Act",
+     "pages": 11,
+     "sha": "1209ab8ac8aeec28dc73e9c2d4948bef2e1b865b"
+    },
+    {
+     "file": "small-20_executive-order-making-neighborhoods-safe-for-children-to-walk-and-bike",
+     "name": "Executive Order - Making Neighborhoods Safe for Children To Walk and Bike",
+     "kind": "Executive Order",
+     "title": "Making Neighborhoods Safe for Children To Walk and Bike",
+     "pages": 3,
+     "sha": "1991ed6b8516fe7d4fd4552961970c13c41c7fc3"
+    }
+   ]
+  },
+  "small-21": {
+   "folder": "Small Fix 21 - Cheaper Family Air Travel",
+   "fix": "Cheaper Family Air Travel",
+   "docs": [
+    {
+     "file": "small-21_bill-family-air-travel-affordability-act",
+     "name": "Bill - Family Air Travel Affordability Act",
+     "kind": "Bill",
+     "title": "Family Air Travel Affordability Act",
+     "pages": 7,
+     "sha": "5c0cd1eda93bf71f5a508637577182d1727ef694"
+    },
+    {
+     "file": "small-21_executive-order-guaranteeing-fee-free-family-seating-on-commercial-flights",
+     "name": "Executive Order - Guaranteeing Fee-Free Family Seating on Commercial Flights",
+     "kind": "Executive Order",
+     "title": "Guaranteeing Fee-Free Family Seating on Commercial Flights",
+     "pages": 3,
+     "sha": "fd74a8d4f8ac9828050552f93ca41764f7b34996"
+    }
+   ]
+  },
+  "small-22": {
+   "folder": "Small Fix 22 - Preclearance for Young Children",
+   "fix": "Preclearance for Young Children",
+   "docs": [
+    {
+     "file": "small-22_executive-order-bringing-young-children-into-trusted-traveler-programs",
+     "name": "Executive Order - Bringing Young Children Into Trusted Traveler Programs",
+     "kind": "Executive Order",
+     "title": "Bringing Young Children Into Trusted Traveler Programs",
+     "pages": 3,
+     "sha": "9f572f11d88c2377395d55c79f3396dbae31c3c1"
+    }
+   ]
+  },
+  "small-23": {
+   "folder": "Small Fix 23 - Family-Friendly Airports",
+   "fix": "Family-Friendly Airports",
+   "docs": [
+    {
+     "file": "small-23_bill-family-friendly-airports-act",
+     "name": "Bill - Family-Friendly Airports Act",
+     "kind": "Bill",
+     "title": "Family-Friendly Airports Act",
+     "pages": 12,
+     "sha": "e3f5d6bd7ab995a73adf0b01f2585f25d5458482"
+    }
+   ]
+  },
+  "small-24": {
+   "folder": "Small Fix 24 - Measure What Matters",
+   "fix": "Measure What Matters",
+   "docs": [
+    {
+     "file": "small-24_bill-measure-what-matters-act-of-2027",
+     "name": "Bill - Measure What Matters Act of 2027",
+     "kind": "Bill",
+     "title": "Measure What Matters Act of 2027",
+     "pages": 15,
+     "sha": "8e4e7f05a2915e4c21e36434dc69b3ca2747e752"
+    },
+    {
+     "file": "small-24_executive-order-measuring-marriage-fertility-and-family-formation",
+     "name": "Executive Order - Measuring Marriage, Fertility, and Family Formation",
+     "kind": "Executive Order",
+     "title": "Measuring Marriage, Fertility, and Family Formation",
+     "pages": 4,
+     "sha": "4d983e140193c5b18306438f2f277e00fa67b2ee"
+    }
+   ]
+  },
+  "small-25": {
+   "folder": "Small Fix 25 - Score Employers on Family-Friendliness",
+   "fix": "Score Employers on Family-Friendliness",
+   "docs": [
+    {
+     "file": "small-25_bill-family-friendly-employer-transparency-act-of-2027",
+     "name": "Bill - Family-Friendly Employer Transparency Act of 2027",
+     "kind": "Bill",
+     "title": "Family-Friendly Employer Transparency Act of 2027",
+     "pages": 19,
+     "sha": "9b9c8f17d3e2707b3347a3fa835c8cc210840db4"
+    },
+    {
+     "file": "small-25_executive-order-measuring-and-recognizing-family-friendly-workplaces",
+     "name": "Executive Order - Measuring and Recognizing Family-Friendly Workplaces",
+     "kind": "Executive Order",
+     "title": "Measuring and Recognizing Family-Friendly Workplaces",
+     "pages": 4,
+     "sha": "85f930283d26162619f0691eff530c78865c6014"
+    }
+   ]
+  }
+ }
+}

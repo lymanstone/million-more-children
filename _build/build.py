@@ -452,6 +452,29 @@ GROUP_KEYS = {'Work and Family Budgets': 'work', 'Health': 'health', 'Screens an
               'Getting Around': 'around', 'Better Data': 'data'}
 CHEV = '<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>'
 
+# ---- demonstration bills and executive orders (made by legal_export.py from ../Legal Language)
+LEGAL_MANIFEST = os.path.join(HERE, 'legal_manifest.json')
+LEGAL = json.load(open(LEGAL_MANIFEST, encoding='utf-8'))['fixes'] if os.path.exists(LEGAL_MANIFEST) else {}
+LAW_ICON = ('<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/>'
+            '<path d="M10 12h6M10 15.5h6M10 19h4"/></svg>')
+
+
+def law_button(key):
+    """Button at the end of a fix that opens its demonstration bill(s) and executive order(s)."""
+    if not LEGAL.get(key, {}).get('docs'):
+        return ''
+    return ('<div class="law-demo"><button type="button" class="law-btn" data-law="%s" aria-haspopup="dialog">%s'
+            '<span>See a loose demonstration of how this might look as a law.</span></button></div>' % (key, LAW_ICON))
+
+
+def law_data():
+    out = {}
+    for key, fx in LEGAL.items():
+        out[key] = [{'name': d['name'], 'kind': d['kind'], 'title': d['title'], 'pages': d['pages'],
+                     'pdf': 'assets/legal/%s.pdf?v=%s' % (d['file'], d['sha'][:10]),
+                     'docx': 'assets/legal/%s.docx?v=%s' % (d['file'], d['sha'][:10])} for d in fx['docs']]
+    return json.dumps(out, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
+
 
 def build():
     doc = Doc(DOCX)
@@ -595,8 +618,9 @@ def build():
             '<li class="fix fix-big" id="%s"><button class="fix-q" aria-expanded="false" aria-controls="%s-a">'
             '<span class="fix-num">%d</span><span class="fix-text">%s</span>%s</button>'
             '<div class="collapse" id="%s-a"><div class="collapse-inner"><div class="fix-a">'
-            '<h3 class="fix-title">%s</h3>%s<ol class="subs">%s</ol></div></div></div></li>'
-            % (fid, fid, k, txt, CHEV, fid, esc(sec), render_blocks(ctx, pre, reveal=False), ''.join(sub_html)))
+            '<h3 class="fix-title">%s</h3>%s<ol class="subs">%s</ol>%s</div></div></div></li>'
+            % (fid, fid, k, txt, CHEV, fid, esc(sec), render_blocks(ctx, pre, reveal=False), ''.join(sub_html),
+               law_button('big-%d' % k)))
 
     # ---- small fixes
     small_name = next(n for n in h1_names if n.endswith('Small Fixes'))
@@ -640,9 +664,9 @@ def build():
                 '<li class="fix fix-small" id="%s"><button class="fix-q" aria-expanded="false" aria-controls="%s-a">'
                 '<span class="fix-num">%d</span><span class="fix-text">%s</span>%s</button>'
                 '<div class="collapse" id="%s-a"><div class="collapse-inner"><div class="fix-a">'
-                '<h4 class="fix-title">%s</h4>%s</div></div></div></li>'
+                '<h4 class="fix-title">%s</h4>%s%s</div></div></div></li>'
                 % (fid, fid, f['n'], summaries[f['n']], CHEV, fid, esc(f['title']),
-                   render_blocks(ctx, f['blocks'], reveal=False, facts=True)))
+                   render_blocks(ctx, f['blocks'], reveal=False, facts=True), law_button('small-%d' % f['n'])))
         rng = '%d–%d' % (nums[0], nums[-1]) if len(nums) > 1 else str(nums[0])
         small_html.append(
             '<section class="fix-group reveal" data-group="%s" aria-label="%s">'
@@ -683,7 +707,8 @@ def build():
             return hashlib.sha1(fh.read()).hexdigest()[:10]
     page = TEMPLATE.format(
         v_css=ver('assets/css/site.css'), v_data=ver('assets/js/figures-data.js'),
-        v_charts=ver('assets/js/charts.js'), v_site=ver('assets/js/site.js'),
+        v_charts=ver('assets/js/charts.js'), v_site=ver('assets/js/site.js'), v_legal=ver('assets/js/legal.js'),
+        law_json=law_data(),
         title=esc(title), dek=esc(dek), date=esc(date_line),
         authors=' <span class="dot" aria-hidden="true">·</span> '.join(esc(a) for a in authors),
         narrative=''.join(narrative),
