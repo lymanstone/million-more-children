@@ -1,0 +1,30 @@
+# A Million More Children, served at ifstudies.org/millionmorechildren/
+# This folder sits inside the IFS (Perch Runway) docroot. Turning the rewrite
+# engine on here stops the parent .htaccess rewrite rules (Runway catch-all,
+# force-HTTPS, trailing-slash removal) from applying to this folder.
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # Force HTTPS on production only (local and staging hosts keep working)
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP_HOST} ^ifstudies\.org$ [NC]
+  RewriteRule ^ https://ifstudies.org%{REQUEST_URI} [R=301,L]
+
+  # Hide repo-only files
+  RewriteRule ^(_build|\.github)(/|$) - [R=404,L]
+  RewriteRule ^(README\.md|\.gitignore)$ - [R=404,L]
+  RewriteRule (^|/)\. - [R=404,L]
+</IfModule>
+
+DirectoryIndex index.html
+
+# The parent caches CSS/JS for a year; file names here aren't versioned
+<IfModule mod_expires.c>
+  ExpiresActive on
+  ExpiresByType text/html              "access plus 0 seconds"
+  ExpiresByType text/css               "access plus 1 hour"
+  ExpiresByType application/javascript "access plus 1 hour"
+  ExpiresByType application/pdf        "access plus 1 day"
+  ExpiresDefault                       "access plus 1 week"
+</IfModule>
